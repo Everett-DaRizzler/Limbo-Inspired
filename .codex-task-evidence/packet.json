@@ -1,0 +1,52 @@
+{
+  "taskSummary": "Build the existing Unity 2D URP project into an atmospheric original platformer vertical slice focused on movement, animation, and atmosphere.",
+  "acceptanceCriteria": [
+    "Art direction and animation standards documented from all supplied references.",
+    "Playable runtime slice with responsive movement, jumping, hazards, recovery, camera follow, layered atmosphere, particles, and environmental motion.",
+    "Unity project remains structurally valid and source has no obvious unresolved references.",
+    "Reference-comparison review and final validation performed before completion claim."
+  ],
+  "changedFiles": [
+    "ART_DIRECTION.md",
+    "ANIMATION_GUIDELINES.md",
+    "Docs/AI/UnityProjectContext.md",
+    "Assets/Scripts/AtmosphericPlatformerBootstrap.cs",
+    "Assets/Scripts/PlayerController2D.cs",
+    "Assets/Scripts/AtmosphericCamera.cs"
+  ],
+  "testResults": [
+    {"check":"Unity batchmode open/compile attempt","status":"blocked-by-active-editor-lock","evidence":"Logs/codex-batchmode.log exit 1 with no compiler diagnostics"},
+    {"check":"Static source inspection","status":"pass","evidence":"All runtime references resolve to classes in Assets/Scripts; brace balance checked"}
+  ],
+  "knownRisks": [
+    "Runtime play-mode visual inspection is pending because the Unity Editor is already open and no Unity MCP tool is available.",
+    "Procedural sprites are a first-slice visual foundation, not final authored animation assets.",
+    "No first-party automated tests exist yet."
+  ],
+  "privacyBoundary": "Task-local repository evidence only; no credentials, secrets, raw transcripts, or external writes.",
+  "implementationHash": "28F34A445920D57593A8E423FC02F40183B8500623AF2A6107DD6F70BCBDF43C",
+  "implementationFiles": [
+    "Assets/Scripts/AtmosphericPlatformerBootstrap.cs",
+    "Assets/Scripts/PlayerController2D.cs",
+    "Assets/Scripts/AtmosphericCamera.cs"
+  ],
+  "plannedReviewerIds": ["repository-discovery","input-contracts","responsive-visual-qa","testing-strategy","architecture-boundaries","authoritative-docs","authorization","background-idempotency","domain-invariants","final-senior-review"],
+  "plannedReviewerBudgets": {"default":"as returned by orchestrator plan","maxParallelism":4},
+  "arbiterReviewerId": "final-senior-review",
+  "discoveryReviewerIds": ["repository-discovery"],
+  "planHash": "1fb7d04eb8cf98aff33ec83cb14b5c24750c6a69c8ed38ec7eab21f572ac4e4c",
+  "deterministicGateResults": [
+    {"id":"acceptance-coverage","status":"partial","evidence":"ART_DIRECTION.md, ANIMATION_GUIDELINES.md, runtime source, and packet acceptance criteria exist; play-mode evidence remains unresolved."},
+    {"id":"tests-and-build","status":"blocked","evidence":"Unity batchmode attempt exited 1 because an active editor session holds the project; no compiler diagnostics were emitted."},
+    {"id":"privacy-boundary","status":"pass","evidence":"Only local repository files and task-local reviewer metadata were used; no secrets or external writes."}
+  ],
+  "reviewerFindings": [
+    {"reviewerId":"repository-discovery","status":"complete","findings":["play-mode unverified","no first-party automated tests","bootstrap has no scene-side contract"]},
+    {"reviewerId":"input-contracts","status":"complete","findings":["bootstrap idempotency risk","camera target contract risk","keyboard-only input risk"]},
+    {"reviewerId":"responsive-visual-qa","status":"complete","findings":["procedural visuals remain first-slice quality","keyboard-only input","play-mode visual evidence unavailable"]},
+    {"reviewerId":"testing-strategy","status":"complete","findings":["movement/hazard/respawn coverage absent","runtime behavior unverified","lifecycle coverage absent"]},
+    {"reviewerId":"architecture-boundaries","status":"complete","findings":["global composition lifetime","global name/tag/layer coupling","no regression coverage"]}
+  ],
+  "arbiterOutcome": {"reviewerId":"final-senior-review","status":"complete","finalStatus":"not-ready","findings":["runtime/build validation blocked by active editor lock","procedural visuals remain first-slice quality"],"resolvedConcerns":["input broadened to keyboard and gamepad","bootstrap duplicate guard added","camera target rigidbody is optional-safe","ground mask is explicit"]},
+  "telemetry": {"startedAt":"2026-08-19T05:20:00Z","reviewerStatuses":"discovery-specialists-arbiter-complete","repairPasses":1,"deterministicGateResults":"partial/blocked/pass","finalStatus":"not-ready"}
+}
